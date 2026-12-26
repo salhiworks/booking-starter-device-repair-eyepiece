@@ -2750,3 +2750,24 @@ html.js-reveal .site-footer__mark:not(.is-in) .site-footer__logo {
     display: none;
   }
 }
+
+/* Long business names: src/lib/nameFit.ts marks them on <html>, and each takes the room this header really has. Short names stay as drawn. */
+[data-name] .site-header .wordmark__name { line-height: 1.1; }
+[data-name='long'] .site-header .wordmark__name { font-size: 0.9375rem; }
+[data-name] .site-header .wordmark__descriptor { display: none; }
+@media (min-width: 768px) {
+  [data-name] .site-header .wordmark { flex-shrink: 1000; min-width: min-content; }
+  [data-name] .site-header .wordmark__name { flex-shrink: 1000; min-width: min-content; white-space: normal; text-wrap: balance; }
+  [data-name='long'] .site-header .wordmark__name { font-size: 0.9375rem; }
+  [data-name] .site-nav a { white-space: nowrap; }
+}
+/* Not enough room for a long name beside the links yet: the menu button stays a little longer. */
+@media (min-width: 1080px) and (max-width: 1119.98px) {
+  [data-name='long'] .site-nav { display: none; }
+  [data-name='long'] .menu-toggle { display: inline-block; }
+  [data-name='long'] .phone-menu:not([hidden]) { display: block; }
+}
+/* The large name at the end of the page takes as many lines as it needs, each as wide as the screen allows. */
+[data-name] .site-footer__name { white-space: normal; overflow-wrap: normal; text-wrap: balance; line-height: 1; }
+[data-name='medium'] .site-footer__name { font-size: min(10.2vw, 9.45rem); }
+[data-name='long'] .site-footer__name { font-size: min(8.4vw, 7rem); }

@@ -41,9 +41,9 @@ export const siteContent = defineSiteContent({
           type: 'text',
           id: 'brand.wordmark',
           label: 'Name',
-          help: 'Shown beside the five-lobed mark in the header and very large in the footer. One or two short words read best.',
+          help: 'Shown beside the five-lobed mark in the header and very large in the footer. Up to 40 characters, so your full name fits.',
           default: 'Pentalobe',
-          maxLength: 20,
+          maxLength: 40,
           required: true,
         },
         {
